@@ -1,0 +1,35 @@
+不同数据集不同的配置
+
+IRSTD-1K(目标较大,边界清晰)
+config = {
+    'boundary_dilate_start': 5,
+    'boundary_dilate_end': 1,
+    'warmup_epochs': 40,
+    'boundary_weight_end': 0.8,
+    'target_weight': 2.0,
+    'kernel_type': 'ellipse',
+    'weight_schedule': 'cosine'
+}
+
+NUAA-SIRST（目标较小，噪声较多）
+config = {
+    'boundary_dilate_start': 7,
+    'boundary_dilate_end': 2,
+    'warmup_epochs': 60,
+    'boundary_weight_end': 1.2,
+    'target_weight': 3.0,
+    'kernel_type': 'ellipse',
+    'weight_schedule': 'cosine'
+}
+
+NUDT-SIRST（目标形状多样）
+config = {
+    'boundary_dilate_start': 8,
+    'boundary_dilate_end': 1,
+    'warmup_epochs': 50,
+    'boundary_weight_end': 1.0,
+    'target_weight': 2.5,
+    'kernel_type': 'ellipse',
+    'weight_schedule': 'exponential',
+    'adaptive_weight': True
+}
